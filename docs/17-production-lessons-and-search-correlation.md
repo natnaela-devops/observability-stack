@@ -70,7 +70,7 @@ Before touching Dashboards saved objects, the OpenSearch Security role mapping, 
 5. Confirm **both** the source data and the target index increased/returned correct records. A running process alone is insufficient.
 6. Preserve rollback material outside public source control, and never commit environment files, key material or production backups.
 
-**Current source parity note:** Documentation of a live hotfix is not equivalent to committing the exact deployed \`app.py\`. The source must be securely exported, sanitized, reviewed, regression-tested and committed before it may be used as a deployable standard.
+**Source parity update (2026-12-03):** The exact live application snapshot has been preserved separately in private infrastructure records. A sanitized, environment-neutral copy is committed at [observability-host/developer-search/app.py](../observability-host/developer-search/app.py). Syntax and offline query assertions passed. Production installation still requires live mapping, runtime configuration and security validation.
 
 ## 7. Security review for search identifiers
 
