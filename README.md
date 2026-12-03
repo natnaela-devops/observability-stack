@@ -116,6 +116,9 @@ See [Kubernetes Telemetry Onboarding](docs/05-kubernetes-telemetry-onboarding.md
 
 ## Production operational lessons and deployment variations
 
+The source-derived [direct-ingestion host configuration examples](observability-host/direct-ingestion/README.md) are now available: OpenSearch/Dashboards TLS settings, Data Prepper parsing and trace fan-out, Prometheus scrape/alert examples, systemd units and token rotation sender. They complement, rather than replace, the existing Collector reference. See [runtime contract](docs/20-production-host-runtime-contract.md) for deployment caveats.
+
+
 The pinned baseline above is a reusable validated configuration. A previously operated direct-ingestion deployment used a different but valid topology: Fluent Bit directly to Data Prepper for logs, application Java agents to its trace receiver, and external Prometheus HTTPS scraping of RKE2 kubelets. **Do not merge the two telemetry paths without a planned migration** or install duplicate agents/collectors.
 
 Additional sanitized operational references:
