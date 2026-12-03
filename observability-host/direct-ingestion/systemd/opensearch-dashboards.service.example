@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenSearch Dashboards 3.6.0
+After=network-online.target opensearch.service
+Wants=network-online.target
+RequiresMountsFor=/data/opensearch-dashboards
+
+[Service]
+Type=simple
+User=opensearch-dashboards
+Group=opensearch-dashboards
+ExecStart=/opt/opensearch-dashboards/opensearch-dashboards-3.6.0/bin/opensearch-dashboards
+Restart=on-failure
+RestartSec=15
+LimitNOFILE=65536
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

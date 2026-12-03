@@ -1,0 +1,28 @@
+ingest_writer:
+  reserved: false
+  cluster_permissions:
+  - indices:admin/template/get
+  - indices:admin/template/put
+  - cluster_monitor
+  - cluster:admin/opendistro/ism/policy/write
+  - cluster:admin/opendistro/ism/policy/get
+  index_permissions:
+  - index_patterns:
+    - app-logs-*
+    - otel-v1-apm-*
+    - otel-v2-apm-*
+    allowed_actions:
+    - indices:data/write/index*
+    - indices:data/write/bulk*
+    - indices:data/write/create*
+    - indices:admin/create
+    - indices:admin/mapping/put
+    - indices:admin/get
+    - indices:admin/exists
+    - indices:admin/aliases*
+  - index_patterns:
+    - '*'
+    allowed_actions:
+    - indices:admin/aliases/get
+    - indices:admin/data_stream/get
+  tenant_permissions: []

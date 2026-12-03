@@ -1,0 +1,35 @@
+server.host: 192.0.2.10
+server.port: 4510
+server.name: dashboards.example.invalid
+opensearch.hosts:
+- https://search.example.invalid:8113
+opensearch.ssl.verificationMode: full
+logging.dest: /var/log/opensearch-dashboards/opensearch-dashboards.log
+path.data: /data/opensearch-dashboards
+workspace.enabled: true
+data_source.enabled: true
+explore.enabled: true
+explore.discoverTraces.enabled: true
+explore.discoverMetrics.enabled: true
+datasetManagement.enabled: true
+opensearch.ssl.certificateAuthorities:
+- /opt/opensearch-dashboards/opensearch-dashboards-3.6.0/config/certs/root-ca.pem
+opensearch.username: kibanaserver
+opensearch.password: REPLACE_FROM_SECRET_STORE
+opensearch.requestHeadersAllowlist:
+- authorization
+- securitytenant
+opensearch_security.auth.type: basicauth
+opensearch_security.auth.anonymous_auth_enabled: false
+opensearch_security.cookie.secure: true
+opensearch_security.multitenancy.enabled: false
+savedObjects.permission.enabled: true
+opensearchDashboards.dashboardAdmin.users:
+- admin
+opensearchDashboards.dashboardAdmin.groups: []
+server.ssl.enabled: true
+server.ssl.certificate: /opt/opensearch-dashboards/opensearch-dashboards-3.6.0/config/certs/dashboards.pem
+server.ssl.key: /opt/opensearch-dashboards/opensearch-dashboards-3.6.0/config/certs/dashboards-key.pem
+data_source.ssl.verificationMode: full
+data_source.ssl.certificateAuthorities:
+- /opt/opensearch-dashboards/opensearch-dashboards-3.6.0/config/certs/root-ca.pem

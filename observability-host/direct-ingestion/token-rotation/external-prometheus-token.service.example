@@ -1,0 +1,10 @@
+[Unit]
+Description=Rotate external Prometheus kubelet token
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/local/sbin/rotate-external-prometheus-token.sh
+TimeoutStartSec=60

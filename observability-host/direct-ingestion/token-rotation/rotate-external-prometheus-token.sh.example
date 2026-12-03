@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+
+export KUBECONFIG=/etc/rancher/rke2/rke2.yaml
+
+KEY="/root/.ssh/external-prometheus-token-ed25519"
+
+kubectl -n monitoring create token external-prometheus \
+  --duration=2h |
+ssh \
+  -i "$KEY" \
+  -o IdentitiesOnly=yes \
+  -o BatchMode=yes \
+  -o StrictHostKeyChecking=yes \
+  -o ConnectTimeout=10 \
+  -T \
+  token-receiver@prometheus.example.invalid
+
+echo "Prometheus token rotation completed."

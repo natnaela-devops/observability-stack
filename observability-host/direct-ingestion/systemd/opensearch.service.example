@@ -1,0 +1,27 @@
+[Unit]
+Description=OpenSearch 3.6.0
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/data/opensearch
+
+[Service]
+Type=simple
+User=opensearch
+Group=opensearch
+Environment="OPENSEARCH_HOME=/opt/opensearch/opensearch-3.6.0"
+Environment="OPENSEARCH_PATH_CONF=/opt/opensearch/opensearch-3.6.0/config"
+Environment="OPENSEARCH_JAVA_OPTS=-Xms8g -Xmx8g"
+Environment="DISABLE_INSTALL_DEMO_CONFIG=true"
+ExecStart=/opt/opensearch/opensearch-3.6.0/bin/opensearch
+Restart=on-failure
+RestartSec=15
+
+# memory_lock in opensearch.yml requires this, or the process cannot honour it
+# and refuses to start.
+LimitMEMLOCK=infinity
+LimitNOFILE=65536
+LimitNPROC=4096
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

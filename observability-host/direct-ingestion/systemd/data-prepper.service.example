@@ -1,0 +1,25 @@
+[Unit]
+Description=OpenSearch Data Prepper 2.16.0
+After=network-online.target opensearch.service
+Wants=network-online.target
+RequiresMountsFor=/data/data-prepper
+
+[Service]
+Type=simple
+User=dataprepper
+Group=dataprepper
+WorkingDirectory=/opt/data-prepper
+
+ExecStart=/opt/data-prepper/bin/data-prepper
+
+Environment="JAVA_OPTS=-Xms256m -Xmx1g"
+
+Restart=on-failure
+RestartSec=10
+
+LimitNOFILE=65536
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,11 @@
+[Unit]
+Description=Renew external Prometheus kubelet token every 30 minutes
+
+[Timer]
+OnCalendar=*:0/30
+Persistent=true
+RandomizedDelaySec=0
+Unit=external-prometheus-token.service
+
+[Install]
+WantedBy=timers.target

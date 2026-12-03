@@ -1,0 +1,25 @@
+[Unit]
+Description=Prometheus
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/data/prometheus
+
+[Service]
+Type=simple
+User=prometheus
+Group=prometheus
+ExecStart=/usr/local/bin/prometheus \
+  --config.file=/etc/prometheus/prometheus.yml \
+  --storage.tsdb.path=/data/prometheus \
+  --storage.tsdb.retention.time=90d \
+  --storage.tsdb.retention.size=200GB \
+  --web.listen-address=192.0.2.10:8183 \
+  --web.enable-lifecycle \
+  --web.enable-otlp-receiver
+Restart=on-failure
+RestartSec=10
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+

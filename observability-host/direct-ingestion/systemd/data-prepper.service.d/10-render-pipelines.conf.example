@@ -1,0 +1,2 @@
+[Service]
+ExecStartPre=/opt/data-prepper/render-pipelines.sh

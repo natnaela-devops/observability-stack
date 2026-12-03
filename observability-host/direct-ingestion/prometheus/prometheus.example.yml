@@ -1,0 +1,105 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    environment: example
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - alertmanager.example.invalid:9093
+rule_files:
+- /etc/prometheus/rules/*.yml
+scrape_configs:
+- job_name: kubernetes-cadvisor
+  scrape_interval: 30s
+  scrape_timeout: 20s
+  scheme: https
+  metrics_path: /metrics/cadvisor
+  authorization:
+    type: Bearer
+    credentials_file: /etc/prometheus/kubernetes/token
+  tls_config:
+    ca_file: /etc/prometheus/kubernetes/rke2-server-ca.crt
+  static_configs:
+  - targets:
+    - kube-node.example.invalid:10250
+- job_name: kubernetes-resource
+  scrape_interval: 30s
+  scrape_timeout: 20s
+  scheme: https
+  metrics_path: /metrics/resource
+  authorization:
+    type: Bearer
+    credentials_file: /etc/prometheus/kubernetes/token
+  tls_config:
+    ca_file: /etc/prometheus/kubernetes/rke2-server-ca.crt
+  static_configs:
+  - targets:
+    - kube-node.example.invalid:10250
+- job_name: prometheus
+  static_configs:
+  - targets:
+    - prometheus.example.invalid:8183
+    labels:
+      layer: observability
+- job_name: node-control-plane
+  static_configs:
+  - targets:
+    - node-control-plane.example.invalid:8004
+    labels:
+      layer: control-plane
+- job_name: node-worker
+  static_configs:
+  - targets:
+    - node-worker.example.invalid:8004
+    labels:
+      layer: worker
+- job_name: node-database
+  static_configs:
+  - targets:
+    - node-database.example.invalid:8004
+    labels:
+      layer: database
+- job_name: node-middleware
+  static_configs:
+  - targets:
+    - node-middleware.example.invalid:8004
+    labels:
+      layer: middleware
+- job_name: node-analytics
+  static_configs:
+  - targets:
+    - node-analytics.example.invalid:8004
+    labels:
+      layer: analytics
+- job_name: node-web
+  static_configs:
+  - targets:
+    - node-web.example.invalid:8004
+    labels:
+      layer: web
+- job_name: node-identity
+  static_configs:
+  - targets:
+    - node-identity.example.invalid:8004
+    labels:
+      layer: identity
+- job_name: node-observability
+  static_configs:
+  - targets:
+    - node-observability.example.invalid:8004
+    labels:
+      layer: observability
+- job_name: node-storage
+  static_configs:
+  - targets:
+    - node-storage.example.invalid:8004
+    labels:
+      layer: storage
+- job_name: kube-state-metrics
+  static_configs:
+  - targets:
+    - kube-state-metrics.example.invalid:30080
+    labels:
+      layer: kubernetes

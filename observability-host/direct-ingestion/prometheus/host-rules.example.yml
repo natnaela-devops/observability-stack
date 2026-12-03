@@ -1,0 +1,59 @@
+#
+# A deliberately small starting set. Every rule here fires on something an
+# operator must act on; alerts that fire on things nobody acts on train people
+# to ignore the channel, which is worse than having none.
+
+groups:
+  - name: host
+    rules:
+      - alert: NodeDown
+        expr: up{job=~"node-.*"} == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} is not responding"
+          description: "node_exporter has been unreachable for 3 minutes."
+
+      - alert: DiskSpaceLow
+        expr: >-
+          (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} /
+           node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) < 0.15
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} {{ $labels.mountpoint }} below 15 percent free"
+          description: >-
+            The volume layout gives each component its own volume so a full
+            disk is contained — but a full data volume still stops that
+            component.
+
+      - alert: DiskSpaceCritical
+        expr: >-
+          (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} /
+           node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) < 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} {{ $labels.mountpoint }} below 5 percent free"
+
+      - alert: ClockNotSynchronised
+        expr: node_timex_sync_status == 0
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} clock is not synchronised"
+          description: >-
+            Clock skew can disrupt distributed system operation. Check the time synchronization service.
+
+      - alert: MemoryPressure
+        expr: >-
+          (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) < 0.10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.instance }} below 10 percent available memory"

@@ -1,0 +1,23 @@
+cluster.name: observability-logs
+node.name: search.example.invalid
+path.data: /data/opensearch
+path.logs: /var/log/opensearch
+network.host: 192.0.2.10
+http.port: 8113
+discovery.type: single-node
+bootstrap.memory_lock: true
+plugins.security.ssl.transport.pemcert_filepath: certs/node.pem
+plugins.security.ssl.transport.pemkey_filepath: certs/node-key.pem
+plugins.security.ssl.transport.pemtrustedcas_filepath: certs/root-ca.pem
+plugins.security.ssl.http.enabled: true
+plugins.security.ssl.http.pemcert_filepath: certs/node.pem
+plugins.security.ssl.http.pemkey_filepath: certs/node-key.pem
+plugins.security.ssl.http.pemtrustedcas_filepath: certs/root-ca.pem
+plugins.security.nodes_dn:
+- CN=search.example.invalid,OU=Observability,O=Example,C=US
+plugins.security.authcz.admin_dn:
+- CN=opensearch-admin,OU=Observability,O=Example,C=US
+plugins.security.allow_default_init_securityindex: false
+plugins.security.audit.type: log4j
+plugins.security.audit.config.log4j.logger_name: security_audit
+plugins.security.audit.config.log4j.level: INFO
