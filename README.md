@@ -124,7 +124,7 @@ Additional sanitized operational references:
 - [RKE2 deployment variants — Collector gateway versus direct Data Prepper, external kubelet scraping](docs/18-rke2-observability-deployment-variants.md)
 - [Dashboard five-minute refresh policy and DevOps handover](docs/19-dashboard-refresh-and-handover.md)
 
-These records document observed fixes, standards and operator procedures, not current deployment evidence for another environment. The exact production Developer Search \`app.py\` hotfix has **not** been established as source-controlled/redeployable; preserve that distinction.
+These records document observed fixes, standards and operator procedures, not current deployment evidence for another environment. The [Developer Observability Search source](observability-host/developer-search/app.py) is now included, derived from the checksum-verified production snapshot on 2026-12-03 with only environment-neutral branding and illustrative phone-placeholder changes. The standard source passed syntax and offline query checks; a fresh environment integration test is still required before deployment.
 
 ## Validated results
 
