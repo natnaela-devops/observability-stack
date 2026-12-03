@@ -114,6 +114,18 @@ See [Kubernetes Telemetry Onboarding](docs/05-kubernetes-telemetry-onboarding.md
 └── versions.env                         # Frozen component baseline
 ```
 
+## Production operational lessons and deployment variations
+
+The pinned baseline above is a reusable validated configuration. A previously operated direct-ingestion deployment used a different but valid topology: Fluent Bit directly to Data Prepper for logs, application Java agents to its trace receiver, and external Prometheus HTTPS scraping of RKE2 kubelets. **Do not merge the two telemetry paths without a planned migration** or install duplicate agents/collectors.
+
+Additional sanitized operational references:
+
+- [Production Lessons — search mapping, HTTPS data sources and trace correlation](docs/17-production-lessons-and-search-correlation.md)
+- [RKE2 deployment variants — Collector gateway versus direct Data Prepper, external kubelet scraping](docs/18-rke2-observability-deployment-variants.md)
+- [Dashboard five-minute refresh policy and DevOps handover](docs/19-dashboard-refresh-and-handover.md)
+
+These records document observed fixes, standards and operator procedures, not current deployment evidence for another environment. The exact production Developer Search \`app.py\` hotfix has **not** been established as source-controlled/redeployable; preserve that distinction.
+
 ## Validated results
 
 The functional lab has demonstrated:
